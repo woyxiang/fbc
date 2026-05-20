@@ -27,6 +27,7 @@
 #include once "CWiki2fbhelp.bi"
 #include once "CWiki2txt.bi"
 #include once "CWiki2texinfo.bi"
+#include once "CWiki2md.bi"
 #include once "COptions.bi"
 
 #include once "fbdoc_lang.bi"
@@ -59,6 +60,7 @@ enum OUTPUT_FORMATS
 	OUT_TXT		 = 2
 	OUT_FBHELP	 = 4
 	OUT_TEXINFO	 = 8
+	OUT_MARKDOWN = 16
 end enum
 
 private sub hMkdir( byref path as string )
@@ -122,6 +124,7 @@ end sub
 		print "   -fbhelp        generate output for fbhelp viewer"
 		print "   -txt           generate ascii text output"
 		print "   -texinfo       generate texinfo output"
+		print "   -markdown      generate GitHub Flavored Markdown output"
 		print "   -version       show version"
 		print "   -getpage page1 [page2 [ ... pageN ]]]"
 		print "                  get specified pages from web and store in the cache"
@@ -214,6 +217,8 @@ end sub
 				bEmitFormats or= OUT_TXT
 			case "-texinfo"
 				bEmitFormats or= OUT_TEXINFO
+			case "-markdown", "-md"
+				bEmitFormats or= OUT_MARKDOWN
 			case "-getpage"
 				bPages = TRUE
 			case "-makepage"
@@ -467,6 +472,26 @@ end sub
 		tex = new CWiki2texinfo( @"", 1, sOutputDir, paglist, toclist )
 		tex->Emit()
 		delete tex
+
+	end if
+
+	if( ( bEmitFormats and OUT_MARKDOWN ) <> 0 ) then
+
+		'' Generate GFM Markdown output
+		sOutputDir = sManualDir + "markdown/"
+		sTemplateDir = sManualDir + "templates/default/code/"
+
+		hMkdir( sOutputDir )
+		hMkdir( sOutputDir + "images/" )
+
+		Templates.Clear()
+		Templates.LoadFile( "md_def", sTemplateDir + "md_def.tpl.md" )
+		Templates.LoadFile( "md_doctoc", sTemplateDir + "md_doctoc.tpl.md" )
+
+		dim as CWiki2md ptr md
+		md = new CWiki2md( @"", 1, sOutputDir, paglist, toclist )
+		md->Emit()
+		delete md
 
 	end if
 

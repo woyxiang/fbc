@@ -1,0 +1,3 @@
+# {$pg_title}
+
+{$pg_body}
