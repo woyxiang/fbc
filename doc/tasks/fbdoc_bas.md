@@ -6,21 +6,21 @@
 
 ## T1：新增 include 与枚举扩展
 
-- [ ] **T1.1** 在 include 区域（现有 `#include once "CWiki2txt.bi"` 之后）添加：`#include once "CWiki2md.bi"`
-- [ ] **T1.2** 在 `OUTPUT_FORMATS` 枚举中添加：`OUT_MARKDOWN = 16`（位掩码值 2^4）
+- [x] **T1.1** 在 include 区域（现有 `#include once "CWiki2txt.bi"` 之后）添加：`#include once "CWiki2md.bi"`
+- [x] **T1.2** 在 `OUTPUT_FORMATS` 枚举中添加：`OUT_MARKDOWN = 16`（位掩码值 2^4）
 
 ## T2：添加命令行支持
 
-- [ ] **T2.1** 在帮助文本输出中（紧跟 `-texinfo` 行后）添加：`print "   -markdown      generate GitHub Flavored Markdown output"`
-- [ ] **T2.2** 在 CLI flag 解析的 `select case lcase(command(i))` 中添加：`case "-markdown", "-md"` → `bEmitFormats or= OUT_MARKDOWN`
+- [x] **T2.1** 在帮助文本输出中（紧跟 `-texinfo` 行后）添加：`print "   -markdown      generate GitHub Flavored Markdown output"`
+- [x] **T2.2** 在 CLI flag 解析的 `select case lcase(command(i))` 中添加：`case "-markdown", "-md"` → `bEmitFormats or= OUT_MARKDOWN`
 
 ## T3：添加 Emit 阶段 Markdown 输出块
 
-- [ ] **T3.1** 在 Emit 区 `OUT_TEXINFO` 块的 `end if` 之后，新增 `if ((bEmitFormats and OUT_MARKDOWN) <> 0) then ... end if` 块
-- [ ] **T3.2** 构建输出目录路径：`sOutputDir = sManualDir + "markdown/"`；模板目录：`sTemplateDir = sManualDir + "templates/default/code/"`
-- [ ] **T3.3** 创建目录：`hMkdir(sOutputDir)` + `hMkdir(sOutputDir + "images/")`
-- [ ] **T3.4** 清理并加载模板：`Templates.Clear()` → `Templates.LoadFile("md_def", ...)` → `Templates.LoadFile("md_doctoc", ...)`
-- [ ] **T3.5** 实例化 CWiki2md：`new CWiki2md(@"", 1, sOutputDir, paglist, toclist)` → 调用 `md->Emit()` → `delete md`
+- [x] **T3.1** 在 Emit 区 `OUT_TEXINFO` 块的 `end if` 之后，新增 `if ((bEmitFormats and OUT_MARKDOWN) <> 0) then ... end if` 块
+- [x] **T3.2** 构建输出目录路径：`sOutputDir = sManualDir + "markdown/"`；模板目录：`sTemplateDir = sManualDir + "templates/default/code/"`
+- [x] **T3.3** 创建目录：`hMkdir(sOutputDir)` + `hMkdir(sOutputDir + "images/")`
+- [x] **T3.4** 清理并加载模板：`Templates.Clear()` → `Templates.LoadFile("md_def", ...)` → `Templates.LoadFile("md_doctoc", ...)`
+- [x] **T3.5** 实例化 CWiki2md：`new CWiki2md(@"", 1, sOutputDir, paglist, toclist)` → 调用 `md->Emit()` → `delete md`
 
 ---
 
